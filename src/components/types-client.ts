@@ -73,4 +73,4 @@ export interface DashboardSnapshot {
   updatedAt: string;
 }
 
-export type TabKey = "overview" | "expenses" | "subscriptions" | "budgets" | "mcp";
+export type TabKey = "overview" | "expenses" | "subscriptions" | "budgets";

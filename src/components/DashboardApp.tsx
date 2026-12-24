@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
-  Cpu,
   LayoutDashboard,
   PieChart,
   Plus,
@@ -13,7 +12,6 @@ import {
 import { formatMonthLabel } from "@/lib/utils";
 import { BudgetsTab } from "./BudgetsTab";
 import { ExpensesTab } from "./ExpensesTab";
-import { McpTab } from "./McpTab";
 import { OverviewTab } from "./OverviewTab";
 import { QuickAddModal } from "./QuickAddModal";
 import { SubscriptionsTab } from "./SubscriptionsTab";
@@ -24,7 +22,6 @@ const NAV_TABS: { key: TabKey; label: string; icon: typeof LayoutDashboard }[] =
   { key: "expenses", label: "Expenses", icon: Receipt },
   { key: "subscriptions", label: "Subscriptions", icon: Repeat },
   { key: "budgets", label: "Budgets", icon: PieChart },
-  { key: "mcp", label: "MCP & Claude", icon: Cpu },
 ];
 
 export function DashboardApp({ initialData }: { initialData: DashboardSnapshot }) {
@@ -152,15 +149,8 @@ export function DashboardApp({ initialData }: { initialData: DashboardSnapshot }
       {/* Main Content */}
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         {data.runtime.warning && activeTab === "overview" && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
-            <span>{data.runtime.warning}</span>
-            <button
-              type="button"
-              onClick={() => setActiveTab("mcp")}
-              className="font-semibold underline hover:text-amber-900"
-            >
-              Setup guide
-            </button>
+          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
+            {data.runtime.warning}
           </div>
         )}
 
@@ -189,13 +179,6 @@ export function DashboardApp({ initialData }: { initialData: DashboardSnapshot }
           )}
           {activeTab === "budgets" && (
             <BudgetsTab
-              data={data}
-              onRefresh={() => refresh()}
-              onToast={showToast}
-            />
-          )}
-          {activeTab === "mcp" && (
-            <McpTab
               data={data}
               onRefresh={() => refresh()}
               onToast={showToast}
